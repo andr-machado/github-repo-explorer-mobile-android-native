@@ -219,7 +219,7 @@ Search requests should not be triggered excessively while the user is entering a
 ### 3. Search
 * Search input is debounced before triggering API requests, with an initial implementation target of 300ms.
 * Queries require at least 3 characters before a network request is issued.
-* When a new valid debounced query is issued, any previous in-flight search request is cancelled.
+* When a new valid debounced query is issued, any previous in-flight search request is canceled.
 * Results are paginated and deduplicated by repository owner/name.
 * Search is disabled while offline and provides an explanatory message.
 
@@ -236,7 +236,7 @@ Search requests should not be triggered excessively while the user is entering a
 * No stale API data is shown; a failed network fetch results in an explicit error state.
 
 ### 6. User Feedback
-* No operation may remain indefinitely in a loading state; network operations eventually resolve, fail, or are cancelled with an appropriate UI state.
+* No operation may remain indefinitely in a loading state; network operations eventually resolve, fail, or are canceled with an appropriate UI state.
 * Every error message communicates both what happened and what the user can do.
 * Offline and rate-limited conditions are clearly visible and provide an appropriate recovery or alternative action where applicable.
 
