@@ -47,7 +47,8 @@ MVVM + selective Clean Architecture principles.
 ├── domain/
 │   ├── model/
 │   │   ├── Repo.kt
-│   │   └── Commit.kt
+│   │   ├── Commit.kt
+│   │   └── RepoDetail.kt
 │   │
 │   ├── repository/
 │   │   └── RepoRepository.kt
