@@ -79,9 +79,10 @@ The project will be built with:
 
 ## Documentation
 
-- Product Requirements Document — problem, goals, non-goals, flows, milestones.
-- Technical Design Document — architecture, error model, data contracts.
-- M1 — Foundations Step-by-Step Plan — detailed implementation sequence for this milestone.
+- [Product Requirements Document — problem, goals, non-goals, flows, milestones.](docs/PRD.md)
+- [Technical Design Document — architecture, error model, data contracts.](docs/TDD.md)
+- [M1 — Foundations Step-by-Step Plan — detailed implementation sequence for this milestone.](docs/M1Fundations.md)
+- [Architecture Decision Record - list numbered files that captures architectural decisions.](docs/ADR/README.md)
 
 ---
 
