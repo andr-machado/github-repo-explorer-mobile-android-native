@@ -3,7 +3,7 @@
 A mobile application for discovering and exploring GitHub repositories.
 
 * **Team:** André Machado
-* **Last Updated:** Tuesday, Sep 25, 2026
+* **Last Updated:** Tuesday, Dec 15, 2026
 
 ---
 
@@ -45,6 +45,11 @@ MVVM + selective Clean Architecture principles.
 │       └── BookmarksViewModel.kt
 │
 ├── domain/
+│   ├── error/
+│   │   ├── Result.kt          
+│   │   ├── RootError.kt       
+│   │   └── DataError.kt
+│   │
 │   ├── model/
 │   │   ├── Repo.kt
 │   │   ├── Commit.kt
@@ -167,20 +172,20 @@ data class Commit(
 ### Error Handling
 #### 1. Error Model — DataError Hierarchy (Single Source of Truth)
 
-The domain represents expected operation failures using a typed `Result` and a sealed `DataError` hierarchy. This keeps the domain independent of Retrofit, Room, HTTP, and other implementation details.
+The domain represents expected operation failures using a typed `AppResult` and a sealed `DataError` hierarchy. This keeps the domain independent of Retrofit, Room, HTTP, and other implementation details.
 
 ```kotlin
-sealed interface Result<out D, out E : RootError> {
+sealed interface AppResult<out D, out E : RootError> {
     data class Success<out D, out E : RootError>(
         val data: D
-    ) : Result<D, E>
+    ) : AppResult<D, E>
     data class Error<out D, out E : RootError>(
         val error: E
-    ) : Result<D, E> 
+    ) : AppResult<D, E> 
 }
 ```
 
-`Result` has two outcomes:
+`AppResult` has two outcomes:
 
 * `Success` contains the requested domain data.
 * `Error` contains a typed `RootError`.
