@@ -14,9 +14,9 @@ interface RepoRepository {
 
     suspend fun getCommitHistory(): AppResult<Commit, DataError>
 
-    suspend fun addBookmark(repoDetail: RepoDetail): AppResult<Commit, DataError.Local>
+    suspend fun addBookmark(repoDetail: RepoDetail): AppResult<RepoDetail, DataError.Local>
 
-    suspend fun removeBookmark(id: Long): AppResult<Commit, DataError.Local>
+    suspend fun removeBookmark(id: Long): AppResult<Long, DataError.Local>
 
-    suspend fun getBookmark(id: Long): Flow<AppResult<Commit, DataError.Local>>
+    fun getBookmark(id: Long): Flow<AppResult<RepoDetail, DataError.Local>>
 }
